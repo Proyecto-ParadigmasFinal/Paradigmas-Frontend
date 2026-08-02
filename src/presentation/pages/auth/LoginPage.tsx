@@ -74,9 +74,9 @@ export const LoginPage = () => {
 
                             <button 
                                 type="submit" disabled={isSubmitting}
-                                className="w-full px-4 py-3 text-slate-900 bg-amber-500 rounded-lg hover:bg-amber-400 focus:ring-4 focus:ring-amber-500/50 transition-all font-bold shadow-lg shadow-amber-500/30 disabled:opacity-50"
+                                className="w-full px-4 py-3 text-slate-900 bg-amber-500 rounded-lg hover:bg-amber-400 focus:ring-4 focus:ring-amber-500/50 transition-all font-bold disabled:opacity-50"
                             >
-                                {isSubmitting ? 'Verificando...' : 'Entrar al Sistema'}
+                                {isSubmitting ? 'Verificando...' : 'Iniciar Sesión'}
                             </button>
                         </Form>
                     )}
