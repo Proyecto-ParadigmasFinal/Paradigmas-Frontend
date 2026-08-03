@@ -5,6 +5,9 @@ import { useAuthStore } from "../presentation/stores/authStore";
 import { PrivateRoute } from "../presentation/components/shared/PrivateRoute";
 import { Navbar } from "../presentation/components/layout/Navbar";
 import { HomePage } from "../presentation/pages/home/HomePage";
+import { RoomsPage } from "../presentation/pages/rooms/RoomsPage";
+import { MyReservationsPage } from "../presentation/pages/reservation/MyReservationPage";
+import { ManageRoomsPage } from "../presentation/pages/admin/ManageRoomsPage";
 
 export const AppRouter = () => {
   const { authenticated } = useAuthStore();
@@ -12,17 +15,27 @@ export const AppRouter = () => {
   return (
     <div className="min-h-screen bg-slate-900 font-sans">
       <Routes>
-        {/* Rutas Protegidas */}
-        <Route element={<PrivateRoute />}>
+        
+        {/* Layout con Navbar para TODOS (Invitados y Usuarios) */}
+        <Route element={<Navbar />}>
           
-          <Route element={<Navbar />}>
-            <Route path="/" element={<HomePage />} />
+          {/* --- RUTAS PÚBLICAS (Previsualización de Invitado) --- */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/rooms" element={<RoomsPage />} />
+
+          {/* --- RUTAS PRIVADAS (Requieren sesión) --- */}
+          <Route element={<PrivateRoute />}>
+            <Route path="/reservations" element={<MyReservationsPage />} />
             
+            {/* Rutas Privadas Exclusivas para el Administrador */}
+            <Route element={<PrivateRoute allowedRoles={['Admin', 'Administrador']} />}>
+              <Route path="/admin/rooms" element={<ManageRoomsPage />} />
+            </Route>
           </Route>
-          
+
         </Route>
 
-        {/* Rutas Públicas */}
+        {/* --- RUTAS DE AUTENTICACIÓN (Sin Navbar) --- */}
         <Route path="/auth">
           <Route
             path="login"
@@ -37,6 +50,7 @@ export const AppRouter = () => {
             }
           />
         </Route>
+
       </Routes>
     </div>
   );
