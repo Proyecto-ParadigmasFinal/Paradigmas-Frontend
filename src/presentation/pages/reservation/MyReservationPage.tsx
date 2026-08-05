@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getMyReservations } from '../../../core/api/reservation.api';
 import { CalendarDays, Clock, CheckCircle } from 'lucide-react';
+import { useAuthStore } from '../../stores/authStore'; 
 
 interface ReservationData {
     id: string;
@@ -15,21 +16,28 @@ export const MyReservationsPage = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        const fetchReservations = async () => {
-            try {
-                const data = await getMyReservations();
-                setReservations(data || []);
-            } catch (err) {
-                setError('No se pudieron cargar tus reservaciones.');
-                console.error(err);
-            } finally {
-                setLoading(false);
-            }
-        };
+    const authStore = useAuthStore() as { token?: string };
 
+useEffect(() => {
+    const fetchReservations = async () => {
+        try {
+            const data = await getMyReservations();
+            setReservations(data || []);
+        } catch (err) {
+            setError('No se pudieron cargar tus reservaciones.');
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (authStore.token) {
         fetchReservations();
-    }, []);
+    } else {
+        setLoading(false);
+        setError('Debes iniciar sesión para ver tus reservaciones.');
+    }
+}, [authStore.token]);
 
     return (
         <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500">

@@ -3,4 +3,5 @@ export interface ReservationPaymentData {
     precioTotal: number;
     fechaCheckIn: string;
     fechaCheckOut: string;
+    reservationId: string
 }

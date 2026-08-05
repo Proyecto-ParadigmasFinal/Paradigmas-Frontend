@@ -8,6 +8,7 @@ import { HomePage } from "../presentation/pages/home/HomePage";
 import { RoomsPage } from "../presentation/pages/rooms/RoomsPage";
 import { MyReservationsPage } from "../presentation/pages/reservation/MyReservationPage";
 import { ManageRoomsPage } from "../presentation/pages/admin/ManageRoomsPage";
+import { AdminReservationsPage } from "../presentation/components/admin/AdminReservationPage";
 
 export const AppRouter = () => {
   const { authenticated } = useAuthStore();
@@ -30,6 +31,7 @@ export const AppRouter = () => {
             {/* Rutas Privadas Exclusivas para el Administrador */}
             <Route element={<PrivateRoute allowedRoles={['Admin', 'Administrador']} />}>
               <Route path="/admin/rooms" element={<ManageRoomsPage />} />
+              <Route path="/admin/reservations" element={<AdminReservationsPage />} />
             </Route>
           </Route>
 
