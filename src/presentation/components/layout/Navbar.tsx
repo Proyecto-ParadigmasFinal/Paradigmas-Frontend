@@ -1,6 +1,6 @@
-import { Link, useNavigate, Outlet } from 'react-router';
+import { Link, useNavigate, Outlet } from 'react-router'; 
 import { useAuthStore } from '../../stores/authStore';
-import { Hotel, LogOut, Home, BedDouble, CalendarDays, ShieldCheck, LogIn, UserPlus } from 'lucide-react';
+import { Hotel, LogOut, Home, BedDouble, CalendarDays, ShieldCheck, LogIn, UserPlus, ClipboardList, Bed } from 'lucide-react';
 
 export const Navbar = () => {
     const { logout, role, authenticated } = useAuthStore();
@@ -28,16 +28,15 @@ export const Navbar = () => {
 
                         {/* Enlaces a las Otras Páginas */}
                         <div className="hidden md:flex items-center space-x-6">
-                            {/* Siempre visibles (Invitados y Usuarios) */}
                             <Link to="/" className="flex items-center gap-2 hover:text-amber-400 transition-colors font-medium">
                                 <Home className="w-4 h-4" /> Inicio
                             </Link>
+                            {authenticated && !isAdmin &&(
                             <Link to="/rooms" className="flex items-center gap-2 hover:text-amber-400 transition-colors font-medium">
                                 <BedDouble className="w-4 h-4" /> Habitaciones
                             </Link>
-                            
-                            {/* 2. Ocultar si NO hay sesión */}
-                            {authenticated && (
+                            )}
+                            {authenticated && !isAdmin && (
                                 <Link to="/reservations" className="flex items-center gap-2 hover:text-amber-400 transition-colors font-medium">
                                     <CalendarDays className="w-4 h-4" /> Mis Reservas
                                 </Link>
@@ -49,14 +48,17 @@ export const Navbar = () => {
                                     <span className="flex items-center gap-1 text-xs px-2.5 py-1 bg-amber-500/20 text-amber-400 rounded-md font-semibold">
                                         <ShieldCheck className="w-3.5 h-3.5" /> Admin Panel
                                     </span>
-                                    <Link to="/admin/rooms" className="hover:text-amber-400 transition-colors text-sm font-medium">
-                                        Gestionar Habitaciones
+                                    <Link to="/admin/rooms" className="flex items-center gap-1 hover:text-amber-400 transition-colors text-sm font-medium">
+                                        <Bed className="w-4 h-4" /> Habitaciones
+                                    </Link>
+                                    <Link to="/admin/reservations" className="flex items-center gap-1 hover:text-amber-400 transition-colors text-sm font-medium">
+                                        <ClipboardList className="w-4 h-4" /> Reservas
                                     </Link>
                                 </div>
                             )}
                         </div>
 
-                        {/* 3. Botones de Autenticación / Logout según el estado */}
+                        {/* Botones de Autenticación / Logout */}
                         <div className="flex items-center space-x-4">
                             {authenticated ? (
                                 <button
@@ -87,7 +89,6 @@ export const Navbar = () => {
                 </div>
             </nav>
 
-            {/* Contenedor donde se renderizan las páginas hijas protegidas/públicas */}
             <main className="min-h-[calc(100vh-4rem)] bg-slate-900 text-slate-100 p-6">
                 <Outlet />
             </main>

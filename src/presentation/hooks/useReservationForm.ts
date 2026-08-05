@@ -6,14 +6,31 @@ import { isAxiosError } from 'axios';
 
 
 export const useReservationForm = (room: Room | null) => {
-    const authStore = useAuthStore() as { user?: { id: string }, id?: string, userId?: string };
-    const userId = authStore.user?.id || authStore.id || authStore.userId;
+    const authStore = useAuthStore() as { token?: string; email?: string };
+    let userId = null;
+    if (authStore.token) {
+        try {
+            const base64Url = authStore.token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            
+            const payload = JSON.parse(jsonPayload);
+            userId = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] 
+                  || payload.nameid 
+                  || payload.sub 
+                  || payload.id 
+                  || authStore.email;
+        } catch (error) {
+            console.error("No se pudo decodificar el token:", error);
+        }
+    }
 
     const [fechaCheckIn, setFechaCheckIn] = useState<string>('');
     const [fechaCheckOut, setFechaCheckOut] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
-
     useEffect(() => {
         if (!room) {
             setFechaCheckIn('');

@@ -9,7 +9,7 @@ export const usePayPal = () => {
     const handleCreateOrder = async (datosReserva: ReservationPaymentData) => {
         try {
             const data = await createPayPalOrder(datosReserva);
-            return data.id; 
+            return data.orderId; 
         } catch (error) {
             console.error("Error creando orden:", error);
             setPaymentError('No se pudo iniciar el pago');
@@ -17,20 +17,19 @@ export const usePayPal = () => {
         }
     };
 
-    const handleApproveOrder = async (orderId: string, onSuccess: () => void) => {
-        setIsProcessing(true);
-        try {
-            const result = await capturePayPalOrder(orderId);
-            if (result.status === "COMPLETED") {
-                onSuccess(); 
-            }
-        } catch (error) {
-            console.error("Error capturando orden:", error);
-            setPaymentError('El pago fue procesado pero hubo un error al confirmar la reserva.');
-        } finally {
-            setIsProcessing(false);
-        }
-    };
+const handleApproveOrder = async (orderId: string, onSuccess: () => void) => {
+    setIsProcessing(true);
+    try {
+        await capturePayPalOrder(orderId);
+        // Si no hubo error en C#, damos por hecho el éxito y cerramos la ventana
+        onSuccess(); 
+    } catch (error) {
+        console.error("Error capturando orden:", error);
+        setPaymentError('El pago fue procesado pero hubo un error al confirmar la reserva.');
+    } finally {
+        setIsProcessing(false);
+    }
+};
 
     return {
         handleCreateOrder,

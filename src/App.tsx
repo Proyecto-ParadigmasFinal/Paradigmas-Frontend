@@ -7,7 +7,6 @@ const queryClient = new QueryClient();
 
 // Configuración inicial de PayPal
 const paypalOptions = {
-    // Usamos variables de entorno para no exponer tu Client ID en el código fuente
     "clientId": import.meta.env.VITE_PAYPAL_CLIENT_ID || "test", 
     currency: "USD",
     intent: "capture",
